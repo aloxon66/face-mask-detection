@@ -29,7 +29,18 @@ Trained for **XX epochs** on the [Face Mask Dataset (Kaggle)](https://www.kaggle
 Test accuracy: **98.4%**
 
 
-![training plot](plot.png)
+Confusion matrix (rows = true class, columns = predicted):
+
+|                      | pred. with_mask | pred. without_mask |
+|----------------------|-----------------|--------------------|
+| **true with_mask**   | 379             | 4                  |
+| **true without_mask**| 8               | 376                |
+
+![confusion matrix](confusion_matrix.png)
+Note: the test images come from the same dataset as the training images, so real-world accuracy
+(different cameras, lighting, mask types) will likely be lower.
+
+
 
 ## Project structure
 
