@@ -1,3 +1,6 @@
+import base64
+import io
+
 import numpy as np
 import streamlit as st
 from PIL import Image, ImageOps
@@ -20,8 +23,16 @@ if file is not None:
     image = ImageOps.exif_transpose(Image.open(file)).convert("RGB")
     rgb = np.array(image)
     out, results = annotate(rgb.copy())
-    st.image(Image.fromarray(np.ascontiguousarray(out)), caption="Result",
-             use_container_width=True, output_format="PNG")
+    # embed the image directly in the page (no media-file lookup needed)
+    buf = io.BytesIO()
+    Image.fromarray(np.ascontiguousarray(out)).save(buf, format="JPEG", quality=90)
+    b64 = base64.b64encode(buf.getvalue()).decode()
+    st.markdown(
+        f'<img src="data:image/jpeg;base64,{b64}" '
+        f'style="max-width:100%;height:auto;border-radius:8px;">',
+        unsafe_allow_html=True,
+    )
+    st.caption("Result")
     if results:
         for r in results:
             st.write(r)
