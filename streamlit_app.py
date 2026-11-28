@@ -20,7 +20,8 @@ if file is not None:
     image = ImageOps.exif_transpose(Image.open(file)).convert("RGB")
     rgb = np.array(image)
     out, results = annotate(rgb.copy())
-    st.image(out, caption="Result", use_container_width=True)
+    st.image(Image.fromarray(np.ascontiguousarray(out)), caption="Result",
+             use_container_width=True, output_format="PNG")
     if results:
         for r in results:
             st.write(r)

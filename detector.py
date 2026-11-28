@@ -46,15 +46,30 @@ def annotate(rgb_image, min_confidence=0.5):
     face_net.setInput(blob)
     detections = face_net.forward()
 
-    faces, boxes = [], []
+    # collect candidate boxes, then drop overlapping duplicates (NMS)
+    cand, scores = [], []
     for i in range(detections.shape[2]):
-        if detections[0, 0, i, 2] < min_confidence:
+        conf = float(detections[0, 0, i, 2])
+        if conf < min_confidence:
             continue
         box = detections[0, 0, i, 3:7] * np.array([w, h, w, h])
         (x1, y1, x2, y2) = box.astype("int")
         (x1, y1) = (max(0, x1), max(0, y1))
         (x2, y2) = (min(w - 1, x2), min(h - 1, y2))
+        if x2 <= x1 or y2 <= y1:
+            continue
+        cand.append((int(x1), int(y1), int(x2), int(y2)))
+        scores.append(conf)
 
+    keep = []
+    if cand:
+        xywh = [[x1, y1, x2 - x1, y2 - y1] for (x1, y1, x2, y2) in cand]
+        keep = np.array(cv2.dnn.NMSBoxes(xywh, scores, min_confidence, 0.4)
+                        ).flatten().tolist()
+
+    faces, boxes = [], []
+    for k in keep:
+        (x1, y1, x2, y2) = cand[k]
         face = frame[y1:y2, x1:x2]
         if face.size == 0:
             continue
