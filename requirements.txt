@@ -1,0 +1,9 @@
+tensorflow==2.16.2
+numpy<2
+opencv-python-headless==4.10.0.84
+pillow
+gradio
+streamlit
+imutils
+scikit-learn
+matplotlib
