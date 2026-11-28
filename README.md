@@ -3,6 +3,8 @@
 Real-time face mask detection using **MobileNetV2 transfer learning** and an **OpenCV face detector**.
 Includes a training script, a webcam script, and a small web demo (Gradio / Streamlit).
 
+**[Live demo](https://face-mask-detection-apnqv4y7oxtapplfvscey9x.streamlit.app/)** (With free hosting, a "Wake up" button might appear if it hasn't been used for a few days.)
+
 ![demo](demo.png)
 
 <!-- Replace demo.png with a screenshot or demo.gif. Use a photo you are comfortable making public. -->
@@ -19,12 +21,13 @@ Includes a training script, a webcam script, and a small web demo (Gradio / Stre
 Trained for **XX epochs** on the [Face Mask Dataset (Kaggle)](https://www.kaggle.com/datasets/omkargurav/face-mask-dataset)
 (80/20 train/test split, data augmentation).
 
-| Class        | Precision | Recall | F1-score |
-|--------------|-----------|--------|----------|
-| with_mask    | XX        | XX     | XX       |
-| without_mask | XX        | XX     | XX       |
+| Class        | Precision | Recall | F1-score | Support |
+|--------------|-----------|--------|----------|---------|
+| with_mask    | 0.979     | 0.990  | 0.984    | 383     |
+| without_mask | 0.989     | 0.979  | 0.984    | 384     |
 
-Test accuracy: **XX%**
+Test accuracy: **98.4%**
+
 
 ![training plot](plot.png)
 
